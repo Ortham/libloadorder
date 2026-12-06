@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 if(LINUX)
     set(SYSTEM_LIBS pthread dl m)
 elseif(WIN32)
-    set(SYSTEM_LIBS ntdll ws2_32)
+    set(SYSTEM_LIBS ntdll ws2_32 synchronization)
 endif()
 
 if(CMAKE_CROSSCOMPILING AND NOT DEFINED RUST_TARGET)
