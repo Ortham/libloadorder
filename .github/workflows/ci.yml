@@ -66,7 +66,7 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     env:
-      EXPECTED_MSRV: "1.82"
+      EXPECTED_MSRV: "1.85"
 
     steps:
       - uses: actions/checkout@v7
