@@ -71,25 +71,27 @@ pub(super) trait MutableLoadOrder: ReadableLoadOrder + ReadableLoadOrderBase + S
             return None;
         }
 
-        // A blueprint master may be listed as an early loader (e.g. in a CCC
-        // file) but it still loads as a normal blueprint master, and before
-        // all non-"early-loading" blueprint masters.
-        let mut loaded_plugin_count = if plugin.is_blueprint_master() {
-            find_first_blueprint_master_position(self.plugins())?
-        } else {
-            0
-        };
+        if self.game_settings().loads_early(plugin.name()) {
+            // A blueprint master may be listed as an early loader (e.g. in a CCC
+            // file) but it still loads as a normal blueprint master, and before
+            // all non-"early-loading" blueprint masters.
+            let mut loaded_plugin_count = if plugin.is_blueprint_master() {
+                find_first_blueprint_master_position(self.plugins())?
+            } else {
+                0
+            };
 
-        for plugin_name in self.game_settings().early_loading_plugins() {
-            if eq(plugin.name(), plugin_name) {
-                return Some(loaded_plugin_count);
-            }
+            for plugin_name in self.game_settings().early_loading_plugins() {
+                if eq(plugin.name(), plugin_name) {
+                    return Some(loaded_plugin_count);
+                }
 
-            if self.plugins().iter().any(|p| {
-                p.is_blueprint_master() == plugin.is_blueprint_master()
-                    && p.name_matches(plugin_name)
-            }) {
-                loaded_plugin_count += 1;
+                if self.plugins().iter().any(|p| {
+                    p.is_blueprint_master() == plugin.is_blueprint_master()
+                        && p.name_matches(plugin_name)
+                }) {
+                    loaded_plugin_count += 1;
+                }
             }
         }
 
