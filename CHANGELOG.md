@@ -3,6 +3,19 @@
 Version numbers are shared between libloadorder and libloadorder-ffi. This
 changelog does not include libloadorder-ffi changes.
 
+## [18.9.0] - 2026-12-28
+
+### Changed
+
+- Loading a Morrowind load order no longer errors if `Morrowind.ini` does not
+  exist.
+- Improved the performance of loading a load order or adding a plugin to an
+  existing load order, particularly for larger load orders.
+- Updated the minimum supported Rust version (MSRV) from 1.82 to 1.85.
+- Widened the accepted range of `dirs` versions to include 7.x.y.
+- Widened the accepted range of `windows-sys` versions to include 0.101.x.
+- Widened the accepted range of `windows-result` versions to include 0.101.x.
+
 ## [18.8.2] - 2026-05-04
 
 ### Fixed

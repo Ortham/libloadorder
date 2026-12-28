@@ -3,6 +3,22 @@
 Version numbers are shared between libloadorder and libloadorder-ffi. This
 changelog only contains libloadorder-ffi changes.
 
+## [18.9.0] - 2026-12-28
+
+### Fixed
+
+- Linker errors that occurred when building with Rust v1.100.0, which introduced
+  new dependencies on `__imp_WakeByAddressSingle`, `__imp_WakeByAddressAll`
+  and `__imp_WaitOnAddress` from `Synchronization.lib`.
+
+### Changed
+
+- Updated to libloadorder v18.9.0.
+- Updated dirs to 7.0.0.
+- Update keyvalues-parser to 0.2.4.
+- Updated rayon to 1.12.0.
+- Updated unicase to 2.10.0.
+
 ## [18.8.2] - 2026-05-04
 
 ### Changed
